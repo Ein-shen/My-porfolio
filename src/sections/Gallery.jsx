@@ -1,18 +1,19 @@
 import React, { useState } from 'react'
 import { Link } from 'react-router-dom'
 
+// Leave description as "" to hide it for that photo.
 const initialGal = [
-  { image: "13.jpg", folder: "Grad", title: "Grad" },
-  { image: "u3.jpg", folder: "Up", title: "Up" },
-  { image: "c2.jpg", folder: "Contest", title: "Contest" },
-  { image: "c3.jpg", folder: "Contest", title: "contest" },
-  { image: "c4.jpg", folder: "Contest", title: "contest" },
-  { image: "c1.jpg", folder: "Contest", title: "contest" },
-  { image: "u1.jpg", folder: "Up", title: "up" },
-  { image: "u2.jpg", folder: "Up", title: "up" },
-  { image: "e1.jpg", folder: "epor", title: "Epor" },
-  { image: "e2.jpg", folder: "epor", title: "Epor" },
-  { image: "e3.jpg", folder: "epor", title: "Epor" },
+  { image: "13.jpg", folder: "Grad", title: "Graduation", description: "Graduated Cum laude with a BS in Information Technology from Southway College of Technology." },
+  { image: "u3.jpg", folder: "Up", title: "UP Cebu Incubator", description: "" }, // TODO
+  { image: "c2.jpg", folder: "Contest", title: "Cyber Excellence", description: "3rd place at the regional Cyber Defense Excellence contest." },
+  { image: "c3.jpg", folder: "Contest", title: "Cyber Excellence", description: "3rd place at the regional Cyber Defense Excellence contest." },
+  { image: "c4.jpg", folder: "Contest", title: "Cyber Excellence", description: "3rd place at the regional Cyber Defense Excellence contest." },
+  { image: "c1.jpg", folder: "Contest", title: "Cyber Excellence", description: "3rd place at the regional Cyber Defense Excellence contest." },
+  { image: "u1.jpg", folder: "Up", title: "UP Cebu Incubator", description: "" }, // TODO
+  { image: "u2.jpg", folder: "Up", title: "UP Cebu Incubator", description: "" }, // TODO
+  { image: "e1.jpg", folder: "epor", title: "Epormax", description: "" }, // TODO
+  { image: "e2.jpg", folder: "epor", title: "Epormax", description: "" }, // TODO
+  { image: "e3.jpg", folder: "epor", title: "Epormax", description: "" }, // TODO
 ]
 
 export const Gallery = () => {
@@ -25,6 +26,9 @@ export const Gallery = () => {
       return [last, ...rest]
     })
   }
+
+  // The card in the middle of the deck (index 1) is the one in front.
+  const front = gal[1] ?? gal[0]
 
   return (
     <section className="py-2 relative overflow-hidden scroll-mt-20 pb-15">
@@ -55,10 +59,10 @@ export const Gallery = () => {
                 <img
                   key={`${item.folder}/${item.image}`}
                   src={`/files/${item.folder}/${item.image}`}
-                  alt={item.title}
+                  alt={item.description || item.title}
                   role="button"
                   tabIndex={0}
-                  aria-label={`Show ${item.title}`}
+                  aria-label={`Show next photo (currently ${item.title})`}
                   onClick={rotateRight}
                   onKeyDown={(e) => {
                     if (e.key === "Enter" || e.key === " ") {
@@ -70,6 +74,16 @@ export const Gallery = () => {
                 />
               )
             })}
+          </div>
+
+          {/* Description for the photo in front */}
+          <div className="mt-6 min-h-[4.5rem] text-center" aria-live="polite">
+            <p className="font-mono text-sm font-medium">{front.title}</p>
+            {front.description && (
+              <p className="mx-auto mt-1 max-w-[52ch] text-sm text-muted-foreground">
+                {front.description}
+              </p>
+            )}
           </div>
 
         </div>
