@@ -37,9 +37,19 @@ export const Hero = () => {
 
                         <div className="space-y-4 text-muted-foreground max-w-md ">
 
-                            <h2 className='font-bold text-md'>
-                                Full-Stack Developer | React.js | Node.js | PostgreSQL
+                            <span className='flex flex-col items-left gap-1'>
+                                 <h1 className='font-bold text-xl'>
+                                    Junior Full-Stack Software Engineer
+                                </h1>
+                                 <h2 className='font-semibold text-md '>
+                               
+                               
+                               React.js | TypeScript | Node.js | Express | PostgreSQL
                             </h2>
+
+                            </span>
+
+                           
                             <p>
                                 I build Full-stack web applications from responsive user interfaces to APIs, databases, and deployment. I enjoy turning ideas into practical products, solving problems through code, and continuously learning new technologies.
                             </p>
