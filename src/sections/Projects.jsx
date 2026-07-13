@@ -5,16 +5,18 @@ import { Link } from "react-router-dom";
 import { TechIcon } from "../layout/Techicon";
 
 // Images are served from /public using root-relative paths.
+// Replace ONLY the `const projects = [...]` array in your Projects file with this.
+// Everything below it (ProjectCard, Projects) stays exactly the same.
 
 const projects = [
   {
     title: "Lazeu",
     tit: "Lazeu — Collaborative Learning & AI-Powered Study Platform",
     description: [
-      "Developed a full-stack collaborative study platform featuring flashcards, interactive quizzes, study session tracking, and task management.",
-      "Implemented social learning features including user profiles, friend requests, shared study decks, and real-time messaging.",
-      "Integrated Google's Gemini AI to provide an AI-powered study assistant.",
-      "Built the application using React, Supabase, and Tailwind CSS.",
+      "Turn your notes into decks, and your decks into study sessions. Lazeu is a study platform where learning is social, organized, and AI-assisted.",
+      "Built flashcards, interactive quizzes, study session tracking, and task management so everything a student needs lives in one place.",
+      "Added social learning features including user profiles, friend requests, shared study decks, and real-time messaging to make studying collaborative.",
+      "Integrated Google's Gemini AI as a built-in study assistant, using React, Supabase, and Tailwind CSS.",
     ],
     image: "/green.png",
     tags: [
@@ -35,10 +37,10 @@ const projects = [
     title: "ExpenseKontrol",
     tit: "ExpenseKontrol — Personal Finance Management System",
     description: [
-      "Developed a full-stack personal finance platform for managing income, expenses, accounts, scheduled payments, and transactions.",
-      "Implemented financial dashboards with summary cards, category-based charts, and spending analytics.",
-      "Integrated Firebase Authentication with an Express REST API for authenticated access.",
-      "Designed PostgreSQL database integration to manage and persist financial records.",
+      "Your money, your plan, your control. ExpenseKontrol brings income, expenses, accounts, and scheduled payments into one clear dashboard.",
+      "Built financial dashboards with summary cards, category-based charts, and spending analytics that show where your money actually goes.",
+      "Secured the Express REST API with Firebase Authentication so only signed-in users can access their financial data.",
+      "Designed the PostgreSQL database (hosted on NeonDB) to persist transactions, accounts, and scheduled payments, and deployed the app on Render.",
     ],
     image: "/o.png",
     tags: [
@@ -63,10 +65,10 @@ const projects = [
     title: "Pikol League",
     tit: "Pikol League — Tournament Management System",
     description: [
-      "Developed a tournament management system supporting Open Play, Single Elimination, and multiple bracket formats.",
+      "One platform to manage your play and your tournaments, from player sign-up all the way to the final bracket.",
+      "Supports Open Play, Single Elimination, and multiple bracket formats, so organizers can run the event style they want.",
       "Implemented tournament creation, player matching, tournament dashboards, and bracket management workflows.",
-      "Designed REST API endpoints and authentication middleware to support tournament operations.",
-      "Integrated PostgreSQL for persistent storage and relational data management.",
+      "Designed REST API endpoints and authentication middleware with Express, backed by PostgreSQL for reliable relational data.",
     ],
     image: "/pik.png",
     tags: [
@@ -89,10 +91,10 @@ const projects = [
     title: "Stock-Trading",
     tit: "Stock-Trading — Virtual Stock Portfolio Simulator",
     description: [
-      "Built a full-stack stock market simulation application using Python, Flask, and SQLite.",
-      "Implemented virtual portfolio management and real-time stock price lookups.",
-      "Developed simulated buying and selling transactions with cash balance tracking.",
-      "Created transaction history and database operations to manage portfolio activities.",
+      "Learn to trade without risking a peso. Look up live stock prices, buy and sell virtually, and watch your portfolio grow.",
+      "Built the full-stack app with Python, Flask, and SQLite, using Jinja templates for the interface.",
+      "Developed simulated buy and sell transactions with real-time price lookups and cash balance tracking.",
+      "Created transaction history and database operations to keep every portfolio action recorded and consistent.",
     ],
     image: "/fi.png",
     tags: [
