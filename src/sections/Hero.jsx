@@ -39,7 +39,7 @@ export const Hero = () => {
 
                             <span className='flex flex-col items-left gap-1'>
                                  <h1 className='font-bold text-xl'>
-                                    Junior Full-Stack Software Engineer
+                                     Full-Stack Software Engineer
                                 </h1>
                                  <h2 className='font-semibold text-md '>
                                
@@ -50,11 +50,14 @@ export const Hero = () => {
                             </span>
 
                            
-                            <p>
-                                I build Full-stack web applications from responsive user interfaces to APIs, databases, and deployment. I enjoy turning ideas into practical products, solving problems through code, and continuously learning new technologies.
-                            </p>
-                            <p>
-                                I'm currently looking for an opportunity to contribute to a development team, build meaningful software, and grow as a Full-Stack Developer.
+                           <p>
+                                I build full-stack web apps with React, Node.js, Express, and PostgreSQL,
+                                from the interface to the API to deployment. I've shipped four projects,
+                                three of them live.
+                                </p>
+                                <p>
+                                Cum laude BSIT graduate and former web developer intern at Jairosoft,
+                                now open to Full-stack roles.
                             </p>
                         </div>
 
