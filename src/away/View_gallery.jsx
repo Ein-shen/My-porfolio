@@ -4,25 +4,70 @@ import { useNavigate } from 'react-router-dom'
 import { ArrowLeft, X, ChevronLeft, ChevronRight } from 'lucide-react'
 
 // One list for everything: add a section or a photo here and the page updates.
+// description and date are optional: leave them as '' to hide them.
+// captions is optional: { 'photo.jpg': 'text for just this photo' }
 const sections = [
-  { title: 'Graduation', folder: 'Grad', images: ['11.jpg', '13.jpg', '14.jpg', '12.jpg'] },
-  { title: 'Cyber Excellence', folder: 'Contest', images: ['c2.jpg', 'c3.jpg', 'c4.jpg', 'c1.jpg'] },
-  { title: 'Pag-asa Cebu', folder: 'pag-asa', images: ['p1.jpg', 'p2.jpg'] },
-  { title: 'UP Cebu Incubator', folder: 'Up', images: ['u1.jpg', 'u2.jpg', 'u3.jpg'] },
-  { title: 'Epormax', folder: 'epor', images: ['e1.jpg', 'e2.jpg', 'e3.jpg'] },
+  {
+    title: 'Graduation',
+    folder: 'Grad',
+    date: '2026',
+    description: 'Graduated cum laude with a BS in Information Technology from Southway College of Technology.',
+    images: ['11.jpg', '13.jpg', '14.jpg', '12.jpg'],
+    captions: {},
+  },
+  {
+    title: 'Cyber Excellence',
+    folder: 'Contest',
+    date: 'Oct 2025',
+    description: 'Placed 3rd in the regional Cyber Defense Excellence contest.',
+    images: ['c2.jpg', 'c3.jpg', 'c4.jpg', 'c1.jpg'],
+    captions: {},
+  },
+  {
+    title: 'Pag-asa Cebu',
+    folder: 'pag-asa',
+    date: '', // TODO
+    description: '', // TODO: what this was and your part in it
+    images: ['p1.jpg', 'p2.jpg'],
+    captions: {},
+  },
+  {
+    title: 'UP Cebu Incubator',
+    folder: 'Up',
+    date: '', // TODO
+    description: '', // TODO: what this was and your part in it
+    images: ['u1.jpg', 'u2.jpg', 'u3.jpg'],
+    captions: {},
+  },
+  {
+    title: 'Epormax',
+    folder: 'epor',
+    date: '', // TODO
+    description: '', // TODO: what this was and your part in it
+    images: ['e1.jpg', 'e2.jpg', 'e3.jpg'],
+    captions: {},
+  },
 ]
 
 const src = (folder, image) => `/files/${folder}/${image}`
 
 const Section = ({ section, onOpen }) => (
   <section className="mb-14 animate-fade-in animation-delay-200">
-    <div className="flex items-baseline justify-between border-b border-current/10 pb-3 mb-5">
-      <h2 className="font-mono text-base md:text-lg font-medium tracking-tight">
-        {section.title}
-      </h2>
-      <span className="font-mono text-xs opacity-50">
-        {section.images.length} {section.images.length === 1 ? 'photo' : 'photos'}
-      </span>
+    <div className="border-b border-current/10 pb-3 mb-5">
+      <div className="flex items-baseline justify-between gap-4">
+        <h2 className="font-mono text-base md:text-lg font-medium tracking-tight">
+          {section.title}
+        </h2>
+        <span className="font-mono text-xs opacity-50 shrink-0">
+          {section.date && `${section.date} · `}
+          {section.images.length} {section.images.length === 1 ? 'photo' : 'photos'}
+        </span>
+      </div>
+      {section.description && (
+        <p className="mt-2 max-w-[65ch] text-sm leading-relaxed opacity-70">
+          {section.description}
+        </p>
+      )}
     </div>
 
     <div className="columns-2 md:columns-3 gap-3 [&>*]:mb-3">
@@ -36,7 +81,7 @@ const Section = ({ section, onOpen }) => (
         >
           <img
             src={src(section.folder, image)}
-            alt={`${section.title} ${idx + 1}`}
+            alt={section.captions?.[image] || `${section.title} ${idx + 1}`}
             loading="lazy"
             className="w-full h-auto object-cover transition-transform duration-500 ease-out group-hover:scale-105"
           />
@@ -63,6 +108,9 @@ const Lightbox = ({ section, index, setIndex, onClose }) => {
 
   const btn =
     'absolute z-[10000] flex items-center justify-center w-11 h-11 rounded-full bg-white/10 text-white hover:bg-white/25 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-white'
+
+  const image = section.images[index]
+  const text = section.captions?.[image] || section.description
 
   return createPortal(
     <div
@@ -98,12 +146,15 @@ const Lightbox = ({ section, index, setIndex, onClose }) => {
       <figure className="flex flex-col items-center px-14 md:px-24" onClick={(e) => e.stopPropagation()}>
         <img
           key={index}
-          src={src(section.folder, section.images[index])}
-          alt={`${section.title} ${index + 1}`}
-          className="max-w-full max-h-[78vh] object-contain rounded-lg shadow-2xl animate-fade-in"
+          src={src(section.folder, image)}
+          alt={section.captions?.[image] || `${section.title} ${index + 1}`}
+          className="max-w-full max-h-[70vh] object-contain rounded-lg shadow-2xl animate-fade-in"
         />
-        <figcaption className="mt-4 font-mono text-xs text-white/70">
-          {section.title} · {index + 1} / {total}
+        <figcaption className="mt-4 max-w-[60ch] text-center">
+          <p className="font-mono text-xs text-white/70">
+            {section.title} · {index + 1} / {total}
+          </p>
+          {text && <p className="mt-1.5 text-sm text-white/90">{text}</p>}
         </figcaption>
       </figure>
     </div>,
