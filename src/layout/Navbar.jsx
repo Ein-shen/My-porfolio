@@ -82,7 +82,7 @@ export const Navbar = () => {
                 <button
                   key={link.id}
                   onClick={() => handleNavClick(link.id)}
-                  className="font-mono px-2 xl:px-4 py-2 text-[10px] xl:text-sm whitespace-nowrap text-muted-foreground hover:text-foreground rounded-full hover:bg-surface transition-colors"
+                  className="font-mono px-2 xl:px-4 py-2 text-[10px] xl:text-sm whitespace-nowrap text-muted-foreground hover:text-foreground rounded-md hover:bg-surface transition-colors"
                 >
                   {link.label}
                 </button>
