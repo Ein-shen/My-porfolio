@@ -14,7 +14,7 @@ export const Github = () => {
               id="github-heading"
               className="theme-text pt-1 font-mono text-xl font-medium tracking-tight"
             >
-              1,849 contributions Last 2026
+              1,849 contributions in 2026
             </h2>
           </div>
 
