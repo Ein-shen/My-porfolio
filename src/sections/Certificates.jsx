@@ -20,8 +20,8 @@ const Certificate = [
     {
         image: "/happy.jpg",
         period: "Oct-2025",
-        title: "Cyber Defense Exellence",
-        where: "Regional Contest 3rd placer",
+        title: "Cyber Defense Excellence",
+        where: "Regional Contest 3rd place",
     },
 ]
 
@@ -42,7 +42,7 @@ export const Certificates = () => {
                     {/* Header */}
                     <div className="mb-10 sm:mb-16 flex items-baseline justify-between">
                         <h1 className="font-mono text-xl font-medium tracking-tight pt-1">
-                            Certificate
+                            Certificates
                         </h1>
                         <Link
                             to="/view_certificates"
