@@ -2,6 +2,8 @@
 import { useState } from "react";
 import { FaGithub } from "react-icons/fa";
 import { TechIcon } from "../layout/Techicon";
+import { ArrowLeft } from "lucide-react";
+import { useNavigate } from "react-router-dom";
 
 const projects = [
   {
@@ -59,7 +61,6 @@ const projects = [
     tags: ["Python", "Flask", "SQLite", "Jinja", "HTML", "CSS", "Git"],
     github: "https://github.com/Ein-shen/Stock-Trading",
   },
-
   {
     title: "Weather Web App",
     tit: "Weather Web App — City Weather Forecast Application",
@@ -115,12 +116,20 @@ const projects = [
     ],
     image: "",
     tags: [
-      "TypeScript", "Git", "PostgreSQL", "HTML", "Express",
-      "Render", "NeonDB", "Vite", "Firebase", "Tailwind CSS", "Docker",
+      "TypeScript",
+      "Git",
+      "PostgreSQL",
+      "HTML",
+      "Express",
+      "Render",
+      "NeonDB",
+      "Vite",
+      "Firebase",
+      "Tailwind CSS",
+      "Docker",
     ],
     github: "https://github.com/Ein-shen/To_do_list",
   },
-
 ];
 
 // Individual project card
@@ -191,7 +200,10 @@ const ProjectCard = ({ project, idx }) => {
             : project.description.slice(0, 1)
           ).map((point, i) => (
             <li key={i} className="flex items-start gap-2">
-              <span className="theme-text mt-0.5 shrink-0" aria-hidden="true">
+              <span
+                className="theme-text mt-0.5 shrink-0"
+                aria-hidden="true"
+              >
                 •
               </span>
               <span className="theme-muted">{point}</span>
@@ -284,30 +296,43 @@ const ProjectCard = ({ project, idx }) => {
   );
 };
 
-// Main View Projects page — named export
+// Main View Projects page
 export const View_projects = () => {
-  return (
-    <section className="relative min-h-screen overflow-hidden py-2">
-      <div className="container relative z-10 mx-auto px-6 py-10 md:px-12">
-        <div className="mx-auto max-w-[800px]">
-          <div className="mb-12 flex items-center justify-between">
-            <h1 className="theme-text pt-1 font-mono text-xl font-medium tracking-tight">
-              All Projects
-            </h1>
-          </div>
+  const navigate = useNavigate();
 
-          {/* One project per row */}
-          <div className="grid grid-cols-1 items-stretch gap-8">
-            {projects.map((project, idx) => (
-              <ProjectCard
-                key={project.title}
-                project={project}
-                idx={idx}
-              />
-            ))}
-          </div>
+  return (
+    <div className="container relative z-10 mx-auto px-6 md:px-12 py-10 pt-28">
+      <div className="mx-auto max-w-[800px]">
+
+        {/* Header - matching Certificates page */}
+        <div className="grid grid-cols-[auto_1fr_auto] items-center mb-12 animate-fade-in animation-delay-100">
+          <button
+            onClick={() => navigate(-1)}
+            aria-label="Go back"
+            className="p-2 -m-2 rounded-full hover:opacity-60 transition-opacity"
+          >
+            <ArrowLeft size={24} />
+          </button>
+
+          <h1 className="font-mono text-xl lg:text-lg font-medium tracking-tight text-center">
+            All Projects
+          </h1>
+
+          <div className="w-6" />
         </div>
+
+        {/* One project per row */}
+        <div className="grid grid-cols-1 items-stretch gap-8">
+          {projects.map((project, idx) => (
+            <ProjectCard
+              key={project.title}
+              project={project}
+              idx={idx}
+            />
+          ))}
+        </div>
+
       </div>
-    </section>
+    </div>
   );
 };
