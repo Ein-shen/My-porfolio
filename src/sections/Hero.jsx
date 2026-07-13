@@ -16,8 +16,8 @@ export const Hero = () => {
                     {/* Left: photo */}
                     <div className="relative shrink-0 mx-auto lg:mx-0 w-[288px] cursor-pointer animate-fade-in animation-delay-200 duration-500">
                         <PixelSwapImage
-                            imageA="/z.jpg"
-                            imageB="/y.jpg"
+                            imageA="/y.jpg"
+                            imageB="/z.jpg"
                             alt="Shen Sarsale"
                         />
                     </div>
