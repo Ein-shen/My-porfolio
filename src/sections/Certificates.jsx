@@ -94,7 +94,7 @@ export const Certificates = () => {
                     <div className="flex flex-col items-start justify-between mb-4 cursor-pointer gap-3">
 
                         <h1 className="font-mono text-base sm:text-lg font-medium tracking-tight pt-1">
-                            1,657 contributions Last 2025
+                            1,849 contributions Last 2026
                         </h1>
                         <a
                             href="https://github.com/Ein-shen?tab=overview&from=2026-07-01&to=2026-07-22"
