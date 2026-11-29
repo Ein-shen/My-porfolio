@@ -103,7 +103,7 @@ export const Certificates = () => {
                             className="w-full"
                         >
                             <img
-                                src="/5.png"
+                                src="/conti.png"
                                 alt="Ein-shen's GitHub stats"
                                 className="rounded-lg w-full h-auto"
                             />
