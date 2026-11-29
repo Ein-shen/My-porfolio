@@ -111,7 +111,18 @@ const projects = [
     tags: ["Python", "Git"],
     github: "https://github.com/Ein-shen/CS50-python-past-life-generator",
   },
+
+  {
+    title: "To-do-list",
+    description:
+      "Built a To-do-list WebApp where it can remind me to things that need to be accomplished",
+    image: "",
+    tags: ["Typescript", "Git", "PosgresSQL", "Html", "TailwindCss", "Docker"],
+    github: "",
+  },
 ];
+
+
 
 const VISIBLE_TAGS = 5;
 const LONG_DESCRIPTION = 180;
