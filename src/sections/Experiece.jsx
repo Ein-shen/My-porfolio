@@ -115,7 +115,7 @@ export const Experience = () => {
           </div>
         </div>
 
-        {/* Stack */}
+        {/* Stack the portion where under experience, the technologies used. i didn't separate the stack yet haha*/}
         <div id="stack" className="mx-auto max-w-[800px] scroll-mt-24 pt-7">
           <div className="mb-10 ">
             <h2
