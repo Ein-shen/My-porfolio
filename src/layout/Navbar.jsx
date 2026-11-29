@@ -121,6 +121,8 @@ export const Navbar = () => {
               ))}
             </div>
 
+            {/* this is the toggle theme of changing it to darkmode and light mode */}
+
             <div className="pb-6 px-6">
               <ThemeToggle />
             </div>
