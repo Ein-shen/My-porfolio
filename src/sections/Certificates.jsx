@@ -87,7 +87,7 @@ export const Certificates = () => {
                 </div>
 
 
-                {/* Github con */}
+                {/* Github contribution picture where its under the certification */}
 
 
                 <div className="max-w-[800px] w-full mx-auto pt-8 sm:pt-12">
