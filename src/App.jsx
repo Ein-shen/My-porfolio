@@ -8,7 +8,7 @@ import { Education } from "./sections/Education"
 import { Certificates } from "./sections/Certificates"
 import { Cv } from "./away/Cv"
 import { View_projects } from "./away/View_projects"
-import { Toplok } from "./away/Toplok"
+import { View_certificates } from "./away/View_certificates"
 import { Gallery } from "./sections/Gallery"
 // src/App.jsx
 import { ThemeProvider } from "./sections/ThemeContext"
@@ -40,7 +40,7 @@ function App() {
             <Route path="/cv" element={<Cv />} />
             <Route path="/view_projects" element={<View_projects />} />
             <Route path="/view_gallery" element={<View_gallery />} />
-            <Route path="/toplok" element={<Toplok />} />
+            <Route path="/view_certificates" element={<View_certificates />} />
           </Routes>
         </main>
       </div>
