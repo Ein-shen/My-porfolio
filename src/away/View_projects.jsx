@@ -43,7 +43,7 @@ const projects = [
       "NeonDB",
       "CI/CD",
       "Git",
-      "Firewall",
+      "Firebase"
     ],
     github: "https://github.com/Ein-shen/Finance_tracker",
     live: "https://expensekontrol.onrender.com",
