@@ -20,7 +20,7 @@ const Certificate = [
     {
         image: "/happy.jpg",
         period: "Oct-2025",
-        title: "Cyber Exellence",
+        title: "Cyber Defense Exellence",
         where: "Regional Contest 3rd placer",
     },
 ]
