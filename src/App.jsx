@@ -14,6 +14,10 @@ import { Gallery } from "./sections/Gallery"
 import { ThemeProvider } from "./sections/ThemeContext"
 import { View_gallery } from "./away/View_gallery"
 
+
+import { Stack } from "./sections/Stack"
+import { Github } from "./sections/Github"
+
 function App() {
   const { pathname } = useLocation()
 
@@ -31,10 +35,13 @@ function App() {
               <>
                 <Hero />
                 <Projects />
+                <Stack />
                 <Experience />
                 <Education />
                 <Certificates />
+                <Github />
                 <Gallery />
+                
               </>
             } />
             <Route path="/cv" element={<Cv />} />
