@@ -1,8 +1,6 @@
 import React from 'react'
 import { TechIcon } from "../layout/Techicon";
 
-
-
 const stack = [
   "Bubble.io",
   "Microsoft Teams",
@@ -43,12 +41,17 @@ const stack = [
 
 export const Stack = () => {
   return (
-   
-        <div id="stack" className="mx-auto max-w-[800px] scroll-mt-24 pt-7 animate-fade-in">
-          <div className="mb-10 ">
+    <section
+      id="stack"
+      aria-labelledby="stack-heading"
+      className="relative scroll-mt-20 overflow-hidden py-2"
+    >
+      <div className="container relative z-10 mx-auto animate-fade-in px-4 py-10 sm:px-6 md:px-12">
+        <div className="mx-auto w-full max-w-[800px]">
+          <div className="mb-10 sm:mb-16">
             <h2
               id="stack-heading"
-              className="theme-text pt-1 font-mono text-lg font-medium tracking-tight"
+              className="theme-text pt-1 font-mono text-xl font-medium tracking-tight"
             >
               Stack
             </h2>
@@ -69,5 +72,7 @@ export const Stack = () => {
             ))}
           </ul>
         </div>
+      </div>
+    </section>
   )
 }
