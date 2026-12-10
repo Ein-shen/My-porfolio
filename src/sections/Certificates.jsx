@@ -56,7 +56,7 @@ export const Certificates = () => {
                         {Certificate.map((cert, idx) => (
                             <div key={idx} className="pb-10">
                                 {/* Fixed 6rem date column keeps content aligned with other sections */}
-                                <div className="grid grid-cols-[5.5rem_minmax(0,1fr)] items-start gap-x-4 sm:grid-cols-[6rem_minmax(0,1fr)] sm:gap-x-8 lg:gap-x-20 xl:gap-x-40">
+                                <div className="hover:shadow-lggrid grid-cols-[5.5rem_minmax(0,1fr)] items-start gap-x-4 sm:grid-cols-[6rem_minmax(0,1fr)] sm:gap-x-8 lg:gap-x-20 xl:gap-x-40">
                                     <span className="theme-muted text-muted-foreground font-mono text-xs font-medium sm:text-sm">
                                         {cert.period}
                                     </span>
@@ -118,11 +118,11 @@ export const Certificates = () => {
                     onClick={() => setSelected(null)}
                 >
                     <button
-                        className="absolute top-4 right-4 sm:top-6 sm:right-6 text-white z-[10000]"
+                        className="absolute top-4 right-4 sm:top-6 sm:right-6 z-[10000] flex h-9 w-9 items-center justify-center rounded-full bg-black/60 text-white cursor-pointer transition-colors duration-300 hover:bg-white/20 focus-visible:bg-white/20"
                         onClick={() => setSelected(null)}
                         aria-label="Close preview"
-                    >
-                        <X size={32} />
+                        >
+                        <X size={20} />
                     </button>
                     <img
                         src={selected}
