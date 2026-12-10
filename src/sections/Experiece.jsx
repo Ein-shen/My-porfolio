@@ -1,5 +1,6 @@
 import { TechIcon } from "../layout/Techicon";
 
+
 /* ------------------------------------------------------------------
    Data
 ------------------------------------------------------------------ */
@@ -60,6 +61,7 @@ const stack = [
   "Node.js",
 ];
 
+
 /* ------------------------------------------------------------------
    Component
 ------------------------------------------------------------------ */
@@ -84,9 +86,9 @@ export const Experience = () => {
 
           <div className="relative">
             {experiences.map((exp) => (
-              <article key={`${exp.company}-${exp.period}`} className="pb-10">
+              <article key={`${exp.company}-${exp.period}`} className=" ">
                 {/* Fixed 6rem date column keeps content aligned with other sections */}
-                <div className="grid grid-cols-[5.5rem_minmax(0,1fr)] items-start gap-x-4 sm:grid-cols-[6rem_minmax(0,1fr)] sm:gap-x-8 lg:gap-x-20 xl:gap-x-40">
+                  <div className="grid grid-cols-[5.5rem_minmax(0,1fr)] items-baseline gap-x-4 sm:grid-cols-[6rem_minmax(0,1fr)] sm:gap-x-8 lg:gap-x-20 xl:gap-x-40">
                   <span className="theme-muted text-muted-foreground font-mono text-xs font-medium sm:text-sm">
                     {exp.period}
                   </span>
@@ -119,32 +121,7 @@ export const Experience = () => {
           </div>
         </div>
 
-        {/* Stack the portion where under experience, the technologies used. i didn't separate the stack yet haha*/}
-        <div id="stack" className="mx-auto max-w-[800px] scroll-mt-24 pt-7">
-          <div className="mb-10 ">
-            <h2
-              id="stack-heading"
-              className="theme-text pt-1 font-mono text-lg font-medium tracking-tight"
-            >
-              Stack
-            </h2>
-          </div>
-
-          <ul
-            aria-labelledby="stack-heading"
-            className="flex flex-wrap justify-center gap-2"
-          >
-            {stack.map((name) => (
-              <li
-                key={name}
-                className="theme-muted inline-flex items-center gap-2 text-muted-foreground rounded-lg border border-border px-2.5 py-1.5 font-mono text-sm transition-colors hover:border-muted-foreground sm:px-3"
-              >
-                <TechIcon name={name} className="h-4 w-4 shrink-0" />
-                {name}
-              </li>
-            ))}
-          </ul>
-        </div>
+        
       </div>
     </section>
   );
