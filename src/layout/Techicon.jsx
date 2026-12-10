@@ -34,6 +34,7 @@ import {
   SiFlask,
   SiSqlite,
   SiNodedotjs,
+  SiFirebase,
 } from "react-icons/si";
 import {
   Blocks,
@@ -67,6 +68,8 @@ const techIcons = {
   HTML: FaHtml5,
   "Tailwind CSS": SiTailwindcss,
   Supabase: SiSupabase,
+  Firebase: SiFirebase,
+  Firestore: SiFirebase, // alias
   Jinja: SiJinja,
   SQL: FaDatabase,
   PostgreSQL: SiPostgresql,
@@ -109,6 +112,8 @@ const techColors = {
   HTML: "#E34F26",
   "Tailwind CSS": "#38BDF8",
   Supabase: "#3ECF8E",
+  Firebase: "#FFCA28",
+  Firestore: "#FFCA28", // alias
   Jinja: "#D9413B",
   SQL: "#F29111",
   PostgreSQL: "#4F8FC9",
