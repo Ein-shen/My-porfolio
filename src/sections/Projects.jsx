@@ -41,6 +41,7 @@ const projects = [
       "CI/CD",
       "Git",
       "NodeJS",
+      "Firebase",
     ],
     github: "https://github.com/Ein-shen/Finance_tracker",
     live: "https://expensekontrol.onrender.com/",
