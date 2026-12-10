@@ -2,7 +2,7 @@ import { useState, useEffect } from "react"
 import { createPortal } from "react-dom"
 import { Link } from "react-router-dom"
 import { X } from "lucide-react"
-import { Toplok } from "../away/Toplok"
+ 
 
 const Certificate = [
     {
@@ -45,7 +45,7 @@ export const Certificates = () => {
                             Certificate
                         </h1>
                         <Link
-                            to="/toplok"
+                            to="/view_certificates"
                             className="ml-auto -my-3 py-3 text-sm font-mono text-muted-foreground hover:text-foreground rounded-lg cursor-pointer flex items-baseline gap-1"
                         >
                             view all<span aria-hidden="true" className="text-[15px] leading-none">↗</span>
