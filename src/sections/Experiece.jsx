@@ -55,6 +55,7 @@ const stack = [
   "Render",
   "PostgreSQL",
   "Typescript",
+  "Firebase",
 ];
 
 /* ------------------------------------------------------------------
