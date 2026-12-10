@@ -25,7 +25,7 @@ export const Education = () => {
                         {Educ.map((edu, idx) => (
                             <div key={idx} className="pb-10">
                                 {/* Fixed 6rem date column keeps content aligned with other sections */}
-                                <div className="grid grid-cols-[5.5rem_minmax(0,1fr)] items-start gap-x-4 sm:grid-cols-[6rem_minmax(0,1fr)] sm:gap-x-8 lg:gap-x-20 xl:gap-x-40">
+                               <div className="grid grid-cols-[5.5rem_minmax(0,1fr)] items-baseline gap-x-4 sm:grid-cols-[6rem_minmax(0,1fr)] sm:gap-x-8 lg:gap-x-20 xl:gap-x-40">
                                     <span className="theme-muted text-muted-foreground font-mono text-xs font-medium sm:text-sm">
                                         {edu.period}
                                     </span>
