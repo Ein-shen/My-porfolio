@@ -56,13 +56,13 @@ export const Certificates = () => {
                         {Certificate.map((cert, idx) => (
                             <div key={idx} className="pb-10">
                                 {/* Fixed 6rem date column keeps content aligned with other sections */}
-                                <div className="hover:shadow-lggrid grid-cols-[5.5rem_minmax(0,1fr)] items-start gap-x-4 sm:grid-cols-[6rem_minmax(0,1fr)] sm:gap-x-8 lg:gap-x-20 xl:gap-x-40">
+                               <div className="grid grid-cols-[5.5rem_minmax(0,1fr)] items-baseline gap-x-4 sm:grid-cols-[6rem_minmax(0,1fr)] sm:gap-x-8 lg:gap-x-20 xl:gap-x-40">
                                     <span className="theme-muted text-muted-foreground font-mono text-xs font-medium sm:text-sm">
                                         {cert.period}
                                     </span>
 
                                     <div className="flex min-w-0 flex-col">
-                                        <h3 className="text-base md:text-lg font-mono break-words">
+                                        <h3 className="theme-text text-lg sm:text-xl font-mono break-words">
                                             {cert.title}
                                         </h3>
 
@@ -85,31 +85,6 @@ export const Certificates = () => {
                     </div>
 
                 </div>
-
-
-                {/* Github contribution picture where its under the certification */}
-
-
-                <div className="max-w-[800px] w-full mx-auto pt-8 sm:pt-12">
-                    <div className="flex flex-col items-start justify-between mb-4 cursor-pointer gap-3">
-
-                        <h1 className="font-mono text-base sm:text-lg font-medium tracking-tight pt-1">
-                            1,849 contributions Last 2026
-                        </h1>
-                        <a
-                            href="https://github.com/Ein-shen?tab=overview&from=2026-07-01&to=2026-07-22"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="w-full"
-                        >
-                            <img
-                                src="/conti.png"
-                                alt="Ein-shen's GitHub stats"
-                                className="rounded-lg w-full h-auto"
-                            />
-                        </a>
-                    </div>
-                </div>
             </div>
 
             {selected && createPortal(
@@ -118,11 +93,11 @@ export const Certificates = () => {
                     onClick={() => setSelected(null)}
                 >
                     <button
-                        className="absolute top-4 right-4 sm:top-6 sm:right-6 z-[10000] flex h-9 w-9 items-center justify-center rounded-full bg-black/60 text-white cursor-pointer transition-colors duration-300 hover:bg-white/20 focus-visible:bg-white/20"
+                        className="absolute top-4 right-4 sm:top-6 sm:right-6 text-white z-[10000] rounded-full p-2 cursor-pointer transition-colors duration-300 hover:bg-black/60 focus-visible:bg-black/60"
                         onClick={() => setSelected(null)}
                         aria-label="Close preview"
-                        >
-                        <X size={20} />
+                    >
+                        <X size={32} />
                     </button>
                     <img
                         src={selected}
