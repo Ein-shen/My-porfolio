@@ -117,8 +117,8 @@ const projects = [
     description:
       "Built a To-do-list WebApp where it can remind me to things that need to be accomplished",
     image: "",
-    tags: ["Typescript", "Git", "PosgresSQL", "Html", "TailwindCss", "Docker"],
-    github: "",
+    tags: ["Typescript", "Git", "PostgreSQL", "Html", "Express", "Render", "NeonDB",  "Vite", "Firebase", "Tailwind Css", "Docker"],
+    github: "https://github.com/Ein-shen/To_do_list",
   },
 ];
 
@@ -209,12 +209,12 @@ const ProjectCard = ({ project, idx }) => {
               href={project.github}
               target="_blank"
               rel="noopener noreferrer"
-              className="theme-muted inline-flex items-center gap-1 font-mono text-xs transition-opacity hover:opacity-70"
+              className="group/live inline-flex items-center gap-1 rounded-md border border-border px-2.5 py-1 font-mono text-xs transition-colors hover:bg-muted"
             >
               GitHub
               <span
                 aria-hidden="true"
-                className="inline-block text-[15px] transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                className="inline-block text-[15px] transition-transform group-hover/live:-translate-y-0.5 group-hover/live:translate-x-0.5"
               >
                 ↗
               </span>
