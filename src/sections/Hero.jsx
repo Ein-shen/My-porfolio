@@ -52,7 +52,7 @@ export const Hero = () => {
                             <a href="https://github.com/Ein-shen" className="hover:text-foreground transition-colors flex items-center gap-1">
                                 github <span className="text-[10px]">↗</span>
                             </a>
-                            <a href="https://www.linkedin.com/in/" className="hover:text-foreground transition-colors flex items-center gap-1">
+                            <a href="https://www.linkedin.com/in/shen-anthony-sarsale-a6368a437/" className="hover:text-foreground transition-colors flex items-center gap-1">
                                 linkedin <span className="text-[10px]">↗</span>
                             </a>
                             <a href="https://www.instagram.com/shinxtony/" className="hover:text-foreground transition-colors flex items-center gap-1">
