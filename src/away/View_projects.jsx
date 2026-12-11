@@ -113,7 +113,7 @@ const projects = [
   },
 
   {
-    title: "To-do-list",
+    title: "Emier",
     description:
       "Built a To-do-list WebApp where it can remind me to things that need to be accomplished",
     image: "",
