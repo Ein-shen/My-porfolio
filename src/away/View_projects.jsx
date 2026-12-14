@@ -1,217 +1,259 @@
+
 import { useState } from "react";
-import { useNavigate } from "react-router-dom";
-import { ArrowLeft, ChevronDown } from "lucide-react";
 import { FaGithub } from "react-icons/fa";
 import { TechIcon } from "../layout/Techicon";
 
-// Images are served from /public, so use root-relative paths.
 const projects = [
   {
     title: "Lazeu",
-    description:
-      "A full-stack study companion web app that lets users track study sessions and manage tasks, built with React on the frontend and Supabase on the backend. The idea came from being annoyed at how studying tools usually work: either a bare-bones flashcard app with zero social features, or something bloated that tries to do too much. added Gemini AI chat bot",
-    image: "/green.png",
-    tags: [
-      "React",
-      "Supabase",
-      "Tailwind CSS",
-      "HTML",
-      "Vite",
-      "Netlify",
-      "Docker",
-      "CI/CD",
-      "Git",
-      "Firewall",
+    tit: "Lazeu — Collaborative Learning & AI-Powered Study Platform",
+    description: [
+      "Developed a full-stack collaborative study platform featuring flashcards, interactive quizzes, study session tracking, and task management.",
+      "Implemented social learning features including user profiles, friend requests, shared study decks, and real-time messaging.",
+      "Integrated Google's Gemini AI to provide an AI-powered study assistant.",
+      "Built the application using React, Supabase, and Tailwind CSS.",
     ],
+    image: "/green.png",
+    tags: ["React", "Supabase", "Tailwind CSS", "HTML", "Vite", "Netlify", "Docker", "CI/CD", "Git"],
     github: "https://github.com/Ein-shen/CS50-Laze",
     live: "https://lazeu.netlify.app/",
   },
   {
-    title: "Expensekontrol",
-    description:
-      "A full-stack personal finance platform designed to help users take control of their spending and track expenses.",
-    image: "/o.png",
-    tags: [
-      "HTML",
-      "Tailwind CSS",
-      "PostgreSQL",
-      "React",
-      "Next.js",
-      "Express",
-      "Docker",
-      "Render",
-      "NeonDB",
-      "CI/CD",
-      "Git",
-      "Firebase"
+    title: "ExpenseKontrol",
+    tit: "ExpenseKontrol — Personal Finance Management System",
+    description: [
+      "Developed a full-stack personal finance platform for managing income, expenses, accounts, scheduled payments, and transactions.",
+      "Implemented financial dashboards with summary cards, category-based charts, and spending analytics.",
+      "Integrated Firebase Authentication with an Express REST API for authenticated access.",
+      "Designed PostgreSQL database integration to manage and persist financial records.",
     ],
+    image: "/o.png",
+    tags: ["HTML", "Tailwind CSS", "PostgreSQL", "React", "Vite", "Express", "Docker", "Render", "NeonDB", "CI/CD", "Git", "NodeJS", "Firebase"],
     github: "https://github.com/Ein-shen/Finance_tracker",
-    live: "https://expensekontrol.onrender.com",
+    live: "https://expensekontrol.onrender.com/",
   },
   {
     title: "Pikol League",
-    description:
-      "Built a Management System of how to handle tournaments like Open Play, Single Elimination, Quadro Elimination.",
-    image: "/pik.png",
-    tags: [
-      "PostgreSQL",
-      "Git",
-      "HTML",
-      "CSS",
-      "Docker",
-      "React",
-      "Express",
-      "Node.js",
-      "Render",
-      "NeonDB"
+    tit: "Pikol League — Tournament Management System",
+    description: [
+      "Developed a tournament management system supporting Open Play, Single Elimination, and multiple bracket formats.",
+      "Implemented tournament creation, player matching, tournament dashboards, and bracket management workflows.",
+      "Designed REST API endpoints and authentication middleware to support tournament operations.",
+      "Integrated PostgreSQL for persistent storage and relational data management.",
     ],
+    image: "/pik.png",
+    tags: ["PostgreSQL", "Git", "HTML", "CSS", "Docker", "React", "Express", "Node.js", "CI/CD", "Render", "NeonDB"],
     github: "https://github.com/Ein-shen/Pikol",
     live: "https://pikol-league-ph.onrender.com/",
   },
   {
     title: "Stock-Trading",
-    description:
-      "A web app that lets users manage a virtual stock portfolio: look up real-time stock prices, 'buy' and 'sell' shares with simulated cash, and review a full history of transactions. Built with Flask and SQLite.",
+    tit: "Stock-Trading — Virtual Stock Portfolio Simulator",
+    description: [
+      "Built a full-stack stock market simulation application using Python, Flask, and SQLite.",
+      "Implemented virtual portfolio management and real-time stock price lookups.",
+      "Developed simulated buying and selling transactions with cash balance tracking.",
+      "Created transaction history and database operations to manage portfolio activities.",
+    ],
     image: "/fi.png",
     tags: ["Python", "Flask", "SQLite", "Jinja", "HTML", "CSS", "Git"],
     github: "https://github.com/Ein-shen/Stock-Trading",
-    // live: "YOUR_STOCK_TRADING_DEPLOYED_URL",
   },
+
   {
     title: "Weather Web App",
-    description:
-      "A web app that allows users to search for a city and view its current weather using the OpenWeatherMap API.",
+    tit: "Weather Web App — City Weather Forecast Application",
+    description: [
+      "Developed a web application that allows users to search for a city and view its current weather.",
+      "Integrated the OpenWeatherMap API to retrieve weather information.",
+      "Built the application using Python, Django, and Tailwind CSS.",
+    ],
     image: "/weather.png",
     tags: ["HTML", "Python", "Django", "Tailwind CSS", "SQLite", "Git"],
     github: "https://github.com/Ein-shen/weather-webApp",
-    // live: "YOUR_WEATHER_DEPLOYED_URL",
   },
   {
     title: "Cargo",
-    description:
-      "A full-stack peer-to-peer car rental mobile app (Flutter, Dart, PHP, MySQL). As part of a capstone team project, I performed QA testing on core features including user authentication, vehicle listings, search, and the booking/reservation system. I identified and reported bugs, and worked with developers to reproduce issues and verify fixes before submission.",
+    tit: "Cargo — Peer-to-Peer Car Rental Mobile Application",
+    description: [
+      "Worked on a full-stack peer-to-peer car rental mobile application using Flutter, Dart, PHP, and MySQL.",
+      "Performed QA testing on core features including user authentication, vehicle listings, search, and booking/reservation.",
+      "Identified and reported bugs, reproduced issues with developers, and verified fixes before project submission.",
+    ],
     image: "/cargo1.png",
     tags: ["Dart", "Flutter", "MySQL", "PHP", "Firewall", "Git"],
     github: "https://github.com/Syloms/Cargo",
-    // live: "YOUR_CARGO_DEPLOYED_URL",
   },
   {
     title: "Past Life Generator",
-    description:
-      "Built a quiz-based Python game that generates a personalized 'past life' story based on user input.",
+    tit: "Past Life Generator — Personalized Python Quiz Game",
+    description: [
+      "Built a quiz-based Python game that generates a personalized past-life story based on user input.",
+      "Implemented interactive questions and personalized story generation.",
+    ],
     image: "/past.png",
     tags: ["Python", "Git"],
     github: "https://github.com/Ein-shen/CS50-python-past-life-generator",
   },
   {
     title: "Professor",
-    description:
-      "Built a random math game where it gives a math problem and you give the correct answer.",
+    tit: "Professor — Random Math Practice Game",
+    description: [
+      "Built a random math game that generates mathematical problems for users to solve.",
+      "Created an interactive question-and-answer experience where users enter answers to test their math skills.",
+    ],
     image: "",
     tags: ["Python", "Git"],
     github: "https://github.com/Ein-shen/CS50-python-past-life-generator",
   },
-
   {
     title: "Emier",
-    description:
-      "Built a To-do-list WebApp where it can remind me to things that need to be accomplished",
+    tit: "Emier — To-Do List and Task Reminder Web Application",
+    description: [
+      "Built a to-do list web application for organizing tasks and tracking things that need to be accomplished.",
+      "Included task reminder functionality to help users keep track of their responsibilities.",
+    ],
     image: "",
-    tags: ["Typescript", "Git", "PostgreSQL", "Html", "Express", "Render", "NeonDB",  "Vite", "Firebase", "Tailwind Css", "Docker"],
+    tags: [
+      "TypeScript", "Git", "PostgreSQL", "HTML", "Express",
+      "Render", "NeonDB", "Vite", "Firebase", "Tailwind CSS", "Docker",
+    ],
     github: "https://github.com/Ein-shen/To_do_list",
   },
+
 ];
 
-
-
-const VISIBLE_TAGS = 5;
-const LONG_DESCRIPTION = 180;
-
+// Individual project card
 const ProjectCard = ({ project, idx }) => {
-  const [expanded, setExpanded] = useState(false);
-  const isLong = project.description.length > LONG_DESCRIPTION;
-  const hiddenTags = project.tags.length - VISIBLE_TAGS;
-  const tags = expanded
+  const [showDescription, setShowDescription] = useState(false);
+  const [showAllTech, setShowAllTech] = useState(false);
+
+  const visibleTags = showAllTech
     ? project.tags
-    : project.tags.slice(0, VISIBLE_TAGS);
+    : project.tags.slice(0, 8);
+
+  const remainingTags = Math.max(project.tags.length - 8, 0);
 
   return (
     <article
-      className="group flex animate-fade-in flex-col overflow-hidden rounded-md border-[0.5px] border-border transition-shadow duration-300 [animation-fill-mode:backwards] hover:shadow-lg"
-      style={{ animationDelay: `${Math.min(idx, 4) * 100}ms` }}
+      className="group flex h-full animate-fade-in flex-col overflow-hidden rounded-md border-[0.5px] border-border transition-opacity duration-300 hover:opacity-90 [animation-fill-mode:backwards]"
+      style={{ animationDelay: `${(idx + 1) * 100}ms` }}
     >
-      {/* Window title bar */}
+      {/* macOS-style title bar */}
       <div className="theme-card-elevated flex items-center gap-2 border-b border-border px-4 py-2.5">
         <div className="flex gap-1.5" aria-hidden="true">
           <span className="h-3 w-3 rounded-full bg-red-500" />
           <span className="h-3 w-3 rounded-full bg-yellow-500" />
           <span className="h-3 w-3 rounded-full bg-green-500" />
         </div>
-        <span className="theme-muted ml-2 truncate font-mono text-xs">
+
+        <span className="theme-muted ml-2 truncate font-mono text-base text-muted-foreground">
           {project.title}
         </span>
       </div>
 
-      {/* Screenshot: links to GitHub */}
+      {/* Project image */}
       <div className="p-4 pb-0">
-        <a
-          href={project.github}
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label={`View ${project.title} on GitHub`}
-          className="theme-card-elevated relative block aspect-video overflow-hidden rounded-xl focus:outline-none focus-visible:ring-2 focus-visible:ring-current"
-        >
+        <div className="theme-card-elevated relative aspect-video overflow-hidden">
           <img
             src={project.image}
-            alt={`${project.title} screenshot`}
+            alt={`${project.tit} screenshot`}
             loading="lazy"
             decoding="async"
-            className="h-full w-full object-cover object-top transition-transform duration-700 group-hover:scale-[1.03]"
+            className="h-full w-full object-cover object-top transition-transform duration-700 group-hover:scale-105"
           />
-          <span className="theme-overlay pointer-events-none absolute inset-0 flex items-center justify-center opacity-0 transition-opacity duration-300 group-focus-within:opacity-100 group-hover:opacity-100">
-            <span className="theme-tag flex items-center gap-2 rounded-full px-4 py-2 font-mono text-xs">
-              <FaGithub className="theme-text h-4 w-4" />
-              <span className="theme-text">View code</span>
-            </span>
-          </span>
-        </a>
-      </div>
 
-      {/* Details */}
-      <div className="flex flex-col gap-4 p-6">
-        <div className="flex items-center justify-between gap-4">
-          <h2 className="theme-text text-xl font-semibold">
-            {project.title}
-          </h2>
-
-          {/* Live and GitHub links */}
-          <div className="flex shrink-0 items-center gap-3">
-            {project.live && (
-              <a
-                href={project.live}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={`View live ${project.title} project`}
-                className="group/live inline-flex items-center gap-1 rounded-md border border-border px-2.5 py-1 font-mono text-xs transition-colors hover:bg-muted"
-              >
-                Deployment
-               
-                <span
-                  aria-hidden="true"
-                  className="inline-block text-[15px] transition-transform group-hover/live:-translate-y-0.5 group-hover/live:translate-x-0.5"
-                >
-                  ↗
-                </span>
-              </a>
-            )}
-
+          {/* GitHub overlay */}
+          <div className="theme-overlay pointer-events-none absolute inset-0 flex items-center justify-center gap-3 opacity-0 transition-opacity duration-300 group-focus-within:pointer-events-auto group-focus-within:opacity-100 group-hover:pointer-events-auto group-hover:opacity-100">
             <a
               href={project.github}
               target="_blank"
               rel="noopener noreferrer"
-              className="group/live inline-flex items-center gap-1 rounded-md border border-border px-2.5 py-1 font-mono text-xs transition-colors hover:bg-muted"
+              aria-label={`View ${project.title} on GitHub`}
+              className="theme-tag rounded-full p-3 transition-all hover:opacity-80"
             >
-              GitHub
+              <FaGithub className="theme-text h-5 w-5" />
+            </a>
+          </div>
+        </div>
+      </div>
+
+      {/* Project details */}
+      <div className="flex flex-1 flex-col gap-3 p-6">
+        <h3 className="theme-text text-sm font-medium leading-relaxed">
+          {project.tit}
+        </h3>
+
+        {/* Description bullets */}
+        <ul className="space-y-1.5 text-sm leading-relaxed text-muted-foreground">
+          {(showDescription
+            ? project.description
+            : project.description.slice(0, 1)
+          ).map((point, i) => (
+            <li key={i} className="flex items-start gap-2">
+              <span className="theme-text mt-0.5 shrink-0" aria-hidden="true">
+                •
+              </span>
+              <span className="theme-muted">{point}</span>
+            </li>
+          ))}
+        </ul>
+
+        {/* Show more / Show less */}
+        {project.description.length > 1 && (
+          <button
+            type="button"
+            onClick={() => setShowDescription((prev) => !prev)}
+            aria-expanded={showDescription}
+            className="theme-text hover:theme-text-hover ml-auto w-fit font-mono text-xs transition-colors"
+          >
+            {showDescription ? "Show less ↑" : "Show more ↓"}
+          </button>
+        )}
+
+        {/* Technology icons */}
+        <ul className="mt-auto flex flex-wrap items-center gap-2 pt-3">
+          {visibleTags.map((tag) => (
+            <li
+              key={tag}
+              title={tag}
+              className="theme-muted inline-flex items-center justify-center rounded-full p-2 text-muted-foreground transition-colors hover:border-muted-foreground hover:bg-muted"
+            >
+              <TechIcon name={tag} className="h-4 w-4 shrink-0" />
+            </li>
+          ))}
+
+          {remainingTags > 0 && (
+            <li>
+              <button
+                type="button"
+                onClick={() => setShowAllTech((prev) => !prev)}
+                aria-expanded={showAllTech}
+                aria-label={
+                  showAllTech
+                    ? "Show fewer technologies"
+                    : `Show ${remainingTags} more technologies`
+                }
+                title={showAllTech ? "Show less" : "Show all technologies"}
+                className="theme-muted inline-flex h-8 min-w-8 items-center justify-center rounded-full border border-border px-2 font-mono text-xs text-muted-foreground transition-colors hover:bg-muted hover:theme-text-hover"
+              >
+                {showAllTech ? "−" : `+${remainingTags}`}
+              </button>
+            </li>
+          )}
+        </ul>
+
+        {/* Deployment and GitHub links */}
+        <div className="flex items-center justify-start gap-3">
+          {project.live && (
+            <a
+              href={project.live}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`View live ${project.title} project`}
+              className="group/live inline-flex items-center gap-1 rounded-md px-2.5 py-1 font-mono text-xs transition-colors hover:bg-muted"
+            >
+              Deployment
               <span
                 aria-hidden="true"
                 className="inline-block text-[15px] transition-transform group-hover/live:-translate-y-0.5 group-hover/live:translate-x-0.5"
@@ -219,101 +261,53 @@ const ProjectCard = ({ project, idx }) => {
                 ↗
               </span>
             </a>
-          </div>
-        </div>
+          )}
 
-        {/* Description */}
-        <div>
-          <p
-            className={`theme-muted text-sm leading-relaxed ${
-              !expanded && isLong ? "line-clamp-3" : ""
-            }`}
+          <a
+            href={project.github}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={`View ${project.title} on GitHub`}
+            className="group/gh inline-flex items-center gap-1 rounded-md px-2.5 py-1 font-mono text-xs transition-colors hover:bg-muted"
           >
-            {project.description}
-          </p>
-
-          {isLong && (
-            <button
-              type="button"
-              onClick={() => setExpanded((v) => !v)}
-              aria-expanded={expanded}
-              className="theme-text mt-2 inline-flex items-center gap-1 font-mono text-xs transition-opacity hover:opacity-70"
+            GitHub
+            <span
+              aria-hidden="true"
+              className="inline-block text-[15px] transition-transform group-hover/gh:-translate-y-0.5 group-hover/gh:translate-x-0.5"
             >
-              {expanded ? "Show less" : "Read more"}
-              <ChevronDown
-                className={`h-3.5 w-3.5 transition-transform duration-300 ${
-                  expanded ? "rotate-180" : ""
-                }`}
-              />
-            </button>
-          )}
+              ↗
+            </span>
+          </a>
         </div>
-
-        {/* Technologies */}
-        <ul className="flex flex-wrap gap-2">
-          {tags.map((tag) => (
-            <li
-              key={tag}
-              className="theme-tag inline-flex items-center gap-1.5 rounded-md border border-border px-2.5 py-1 font-mono text-xs font-medium"
-            >
-              <TechIcon name={tag} className="h-3.5 w-3.5 shrink-0" />
-              {tag}
-            </li>
-          ))}
-
-          {!expanded && hiddenTags > 0 && (
-            <li>
-              <button
-                type="button"
-                onClick={() => setExpanded(true)}
-                aria-label={`Show ${hiddenTags} more technologies`}
-                className="theme-muted inline-flex items-center rounded-md border border-dashed border-border px-2.5 py-1 font-mono text-xs transition-opacity hover:opacity-70"
-              >
-                +{hiddenTags}
-              </button>
-            </li>
-          )}
-        </ul>
       </div>
     </article>
   );
 };
 
+// Main View Projects page — named export
 export const View_projects = () => {
-  const navigate = useNavigate();
-
   return (
-    <div className="container relative z-10 mx-auto px-6 py-10 pt-28 md:px-12">
-      <div className="mx-auto max-w-[800px]">
-        {/* Header */}
-        <div className="mb-16 grid grid-cols-[auto_1fr_auto] items-center">
-          <button
-            type="button"
-            onClick={() => navigate(-1)}
-            aria-label="Go back"
-            className="theme-text flex h-11 w-11 animate-fade-in items-center justify-start transition-opacity animation-delay-100 hover:opacity-70"
-          >
-            <ArrowLeft size={24} />
-          </button>
+    <section className="relative min-h-screen overflow-hidden py-2">
+      <div className="container relative z-10 mx-auto px-6 py-10 md:px-12">
+        <div className="mx-auto max-w-[800px]">
+          <div className="mb-12 flex items-center justify-between">
+            <h1 className="theme-text pt-1 font-mono text-xl font-medium tracking-tight">
+              All Projects
+            </h1>
+          </div>
 
-          <h1 className="theme-text animate-fade-in pt-1 text-center font-mono text-xl font-medium tracking-tight animation-delay-100">
-            Projects
-          </h1>
-
-          <div className="w-11" aria-hidden="true" />
-        </div>
-
-        {/* Project cards */}
-        <div className="grid grid-cols-1 gap-8">
-          {projects.map((project, idx) => (
-            <ProjectCard
-              key={project.title}
-              project={project}
-              idx={idx}
-            />
-          ))}
+          {/* One project per row */}
+          <div className="grid grid-cols-1 items-stretch gap-8">
+            {projects.map((project, idx) => (
+              <ProjectCard
+                key={project.title}
+                project={project}
+                idx={idx}
+              />
+            ))}
+          </div>
         </div>
       </div>
-    </div>
+    </section>
   );
 };
