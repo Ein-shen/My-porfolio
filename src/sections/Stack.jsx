@@ -5,7 +5,7 @@ import { TechIcon } from "../layout/Techicon";
 const stack = [
   {
     category: "Languages",
-    items: ["JavaScript", "Typescript", "Python", "SQL", "PHP", "C", "C++", "Dart"],
+    items: ["JavaScript", "Typescript", "Python", "SQL", "PHP", "C", "C++", "VB.NET", "Dart"],
   },
   {
     category: "Frontend",
@@ -17,11 +17,11 @@ const stack = [
   },
   {
     category: "Databases",
-    items: ["PostgreSQL", "MySQL", "Supabase", "NeonDB", "Firebase"],
+    items: ["PostgreSQL", "MySQL", "SQLite", "Supabase", "NeonDB", "Firebase"],
   },
   {
     category: "DevOps & Cloud",
-    items: ["Docker", "CI/CD", "DevOps", "Vercel", "Render","Netlify", ],
+    items: ["Docker", "CI/CD", "DevOps", "Vercel", "Render", "Netlify"],
   },
   {
     category: "Security",
@@ -46,7 +46,7 @@ export const Stack = () => {
     >
       <div className="container relative z-10 mx-auto animate-fade-in px-4 py-10 sm:px-6 md:px-12">
         <div className="mx-auto w-full max-w-[800px]">
-          <div className="mb-10 sm:mb-12">
+          <div className="mb-10 sm:mb-16">
             <h2
               id="stack-heading"
               className="theme-text pt-1 font-mono text-xl font-medium tracking-tight"
@@ -59,30 +59,36 @@ export const Stack = () => {
             </p>
           </div>
 
-          <div className="flex flex-col gap-8">
+          <div className="relative">
             {stack.map(({ category, items }) => {
               const headingId = `stack-${category.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`;
 
               return (
-                <div key={category}>
-                  <h3
-                    id={headingId}
-                    className="theme-text mb-3 font-mono text-sm font-medium"
-                  >
-                    {category}
-                  </h3>
+                <div key={category} className="pb-8 sm:pb-10">
+                  {/* Same grid as Education and Experience: label in the date column, content on the right */}
+                  <div className="grid grid-cols-[5.5rem_minmax(0,1fr)] items-baseline gap-x-4 sm:grid-cols-[6rem_minmax(0,1fr)] sm:gap-x-8 lg:gap-x-20 xl:gap-x-40">
+                    <h3
+                      id={headingId}
+                      className="theme-muted break-words font-mono text-xs font-medium text-muted-foreground sm:text-sm"
+                    >
+                      {category}
+                    </h3>
 
-                  <ul aria-labelledby={headingId} className="flex flex-wrap gap-2">
-                    {items.map((name) => (
-                      <li
-                        key={name}
-                        className="theme-muted inline-flex items-center gap-2 text-muted-foreground rounded-lg border border-border px-2.5 py-1.5 font-mono text-sm transition-colors hover:border-muted-foreground sm:px-3"
-                      >
-                        <TechIcon name={name} className="h-4 w-4 shrink-0" />
-                        {name}
-                      </li>
-                    ))}
-                  </ul>
+                    <ul
+                      aria-labelledby={headingId}
+                      className="flex min-w-0 flex-wrap gap-2"
+                    >
+                      {items.map((name) => (
+                        <li
+                          key={name}
+                          className="theme-muted inline-flex items-center gap-2 rounded-lg border border-border px-2.5 py-1.5 font-mono text-sm text-muted-foreground transition-colors hover:border-muted-foreground sm:px-3"
+                        >
+                          <TechIcon name={name} className="h-4 w-4 shrink-0" />
+                          {name}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
                 </div>
               );
             })}
