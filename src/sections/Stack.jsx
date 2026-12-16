@@ -53,10 +53,7 @@ export const Stack = () => {
             >
               Stack
             </h2>
-            <p className="theme-muted mt-3 max-w-[60ch] text-sm text-muted-foreground">
-              The tools, frameworks, and platforms I reach for — across the
-              front end, back end, infrastructure, and security.
-            </p>
+           
           </div>
 
           <div className="relative">
