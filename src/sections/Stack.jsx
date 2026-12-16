@@ -53,7 +53,10 @@ export const Stack = () => {
             >
               Stack
             </h2>
-           
+            <p className="theme-muted mt-3 max-w-[60ch] text-sm text-muted-foreground">
+              The tools, frameworks, and platforms I reach for — across the
+              front end, back end, infrastructure, and security.
+            </p>
           </div>
 
           <div className="relative">
@@ -78,7 +81,7 @@ export const Stack = () => {
                       {items.map((name) => (
                         <li
                           key={name}
-                          className="theme-muted inline-flex items-center gap-2 rounded-lg border border-border px-2.5 py-1.5 font-mono text-sm text-muted-foreground transition-colors hover:border-muted-foreground sm:px-3"
+                          className="theme-muted inline-flex items-center gap-2 rounded-lg border border-border py-1.5 pl-[7px] pr-2.5 font-mono text-sm text-muted-foreground transition-colors hover:border-muted-foreground sm:pr-3"
                         >
                           <TechIcon name={name} className="h-4 w-4 shrink-0" />
                           {name}
