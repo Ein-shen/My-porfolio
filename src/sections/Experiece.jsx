@@ -1,66 +1,25 @@
 import { TechIcon } from "../layout/Techicon";
 
-
 /* ------------------------------------------------------------------
    Data
+   highlights: 2-3 short lines on what you built or shipped (hidden if empty)
 ------------------------------------------------------------------ */
 const experiences = [
   {
-    title: "On-the-Job Training (OJT)",
     period: "Dec 2025 - Feb 2026",
     role: "Web Developer Intern",
     company: "Jairosoft Inc.",
-   
+    highlights: [
+      // TODO: e.g. "Built [feature] in Bubble.io, which [result]."
+    ],
     technology: [
       "Bubble.io",
       "Microsoft Teams",
       "DevOps",
       "Bubble Version Control",
-      // "TypeScript",
-      // "React",
     ],
-    current: false,
   },
 ];
-
-const stack = [
-  "Bubble.io",
-  "Microsoft Teams",
-  "DevOps",
-  "Bubble Version Control",
-  "Git",
-  "Vite",
-  "React",
-  "Vercel",
-  "HTML",
-  "Tailwind CSS",
-  "Supabase",
-  "Jinja",
-  "SQL",
-  "PHP",
-  "Python",
-  "JavaScript",
-  "C",
-  "C++",
-  "MySQL",
-  "CSS",
-  "Bootstrap",
-  "Dart",
-  "Kali Linux",
-  "Firewall",
-  "Figma",
-  "Django",
-  "Docker",
-  "CI/CD",
-  "NeonDB",
-  "Render",
-  "PostgreSQL",
-  "Typescript",
-  "Firebase",
-  "Express",
-  "Node.js",
-];
-
 
 /* ------------------------------------------------------------------
    Component
@@ -73,7 +32,6 @@ export const Experience = () => {
       className="relative scroll-mt-20 overflow-hidden py-2"
     >
       <div className="container relative z-10 mx-auto animate-fade-in px-4 py-10 sm:px-6 md:px-12">
-        {/* Experience */}
         <div className="mx-auto w-full max-w-[800px]">
           <div className="mb-10 sm:mb-16">
             <h2
@@ -86,31 +44,42 @@ export const Experience = () => {
 
           <div className="relative">
             {experiences.map((exp) => (
-              <article key={`${exp.company}-${exp.period}`} className=" ">
+              <article key={`${exp.company}-${exp.period}`} className="pb-10">
                 {/* Fixed 6rem date column keeps content aligned with other sections */}
-                  <div className="grid grid-cols-[5.5rem_minmax(0,1fr)] items-baseline gap-x-4 sm:grid-cols-[6rem_minmax(0,1fr)] sm:gap-x-8 lg:gap-x-20 xl:gap-x-40">
-                  <span className="theme-muted text-muted-foreground font-mono text-xs font-medium sm:text-sm">
+                <div className="grid grid-cols-[5.5rem_minmax(0,1fr)] items-baseline gap-x-4 sm:grid-cols-[6rem_minmax(0,1fr)] sm:gap-x-8 lg:gap-x-20 xl:gap-x-40">
+                  <span className="theme-muted font-mono text-xs font-medium text-muted-foreground sm:text-sm">
                     {exp.period}
                   </span>
 
                   <div className="flex min-w-0 flex-col">
-                    <h3 className="theme-text text-lg sm:text-xl font-mono break-words">
+                    {/* Title: mono, medium, same as the section headings */}
+                    <h3 className="theme-text break-words font-mono text-lg font-medium tracking-tight sm:text-xl">
                       {exp.role}
                     </h3>
 
-                    <p className="theme-muted font-bold pt-3 text-sm sm:text-base text-muted-foreground">
+                    {/* Organization: small mono label */}
+                    <p className="theme-muted pt-2 font-mono text-sm text-muted-foreground sm:text-base">
                       {exp.company}
                     </p>
 
-                    {/* Icon-only tech stack: title attr keeps names accessible via tooltip */}
-                    <ul className="flex flex-wrap gap-2 pt-2 text-muted-foreground">
+                    {/* Details: sans, like the hero bio */}
+                    {exp.highlights.length > 0 && (
+                      <ul className="theme-muted list-disc space-y-1.5 pl-5 pt-4 text-sm leading-relaxed text-muted-foreground sm:text-base">
+                        {exp.highlights.map((line) => (
+                          <li key={line}>{line}</li>
+                        ))}
+                      </ul>
+                    )}
+
+                    {/* Icon-only tech: title attr keeps names accessible via tooltip */}
+                    <ul className="flex flex-wrap gap-2 pt-3 text-muted-foreground">
                       {exp.technology.map((name) => (
                         <li
                           key={name}
                           title={name}
-                          className="theme-muted inline-flex text-muted-foreground rounded-full transition-colors p-2 hover:border-muted-foreground hover:bg-muted"
+                          className="theme-muted inline-flex rounded-full p-2 text-muted-foreground transition-colors hover:border-muted-foreground hover:bg-muted"
                         >
-                          <TechIcon name={name} className="h-4 w-4  shrink-0" />
+                          <TechIcon name={name} className="h-4 w-4 shrink-0" />
                         </li>
                       ))}
                     </ul>
@@ -120,8 +89,6 @@ export const Experience = () => {
             ))}
           </div>
         </div>
-
-        
       </div>
     </section>
   );
