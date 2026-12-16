@@ -35,6 +35,7 @@ import {
   SiSqlite,
   SiNodedotjs,
   SiFirebase,
+  SiDotnet,
 } from "react-icons/si";
 import {
   Blocks,
@@ -42,6 +43,7 @@ import {
   Code,
   GitBranch,
   Infinity as InfinityIcon,
+  Mail,
   Workflow,
 } from "lucide-react";
 
@@ -52,6 +54,7 @@ import {
 const techIcons = {
   "Bubble.io": Blocks, // no Bubble logo in react-icons, so a generic no-code icon
   "Microsoft Teams": FaMicrosoft,
+  Outlook: Mail, // generic mail icon; swap for SiMicrosoftoutlook if your react-icons version has it
   DevOps: InfinityIcon,
   "Bubble Version Control": GitBranch,
   Git: FaGitAlt,
@@ -80,6 +83,7 @@ const techIcons = {
   JavaScript: FaJs,
   C: SiC,
   "C++": SiCplusplus,
+  "VB.NET": SiDotnet, // .NET logo; there is no separate VB.NET logo
   MySQL: SiMysql,
   CSS: FaCss3Alt,
   Bootstrap: FaBootstrap,
@@ -100,6 +104,7 @@ const techIcons = {
 const techColors = {
   "Bubble.io": "#6C6CFF",
   "Microsoft Teams": "#00A4EF",
+  Outlook: "#0078D4",
   DevOps: "#34D399",
   "Bubble Version Control": "#F05032",
   Git: "#F05032",
@@ -123,6 +128,7 @@ const techColors = {
   JavaScript: "#F7DF1E",
   C: "#A8B9CC",
   "C++": "#659AD2",
+  "VB.NET": "#512BD4",
   MySQL: "#4479A1",
   CSS: "#1572B6",
   Bootstrap: "#8F6AD6",
