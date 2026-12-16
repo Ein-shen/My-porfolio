@@ -1,12 +1,10 @@
-import { FaGithub, FaLinkedin, FaInstagram } from 'react-icons/fa'
 import { MdVerified } from 'react-icons/md'
 import { PixelSwapImage } from "../components/PixelSwapImage"
-import { Cv } from "../away/Cv"
 import { Link } from 'react-router-dom'
 
 export const Hero = () => {
     return (
-        <section 
+        <section
             id="hero"
             className="relative flex items-center justify-center overflow-hidden bg-background pt-30 pb-16">
 
@@ -22,45 +20,41 @@ export const Hero = () => {
                         />
                     </div>
 
-                    {/* Right: name + bio (animated ONCE as a block instead of 7 separate times) */}
-                    <div className="space-y-4 text-center lg:text-left animate-fade-in animation-delay-200">
+                    {/* Right: name + bio.
+                        Type system: mono for name, role, stack and links (same as the rest of the site),
+                        sans only for the paragraphs so they stay easy to read. */}
+                    <div className="space-y-5 text-center lg:text-left animate-fade-in animation-delay-200">
 
+                        {/* Name */}
                         <h1 className="font-mono text-4xl lg:text-5xl font-medium tracking-tight leading-none flex items-center justify-center lg:justify-start gap-2 lg:-mt-3">
                             <span>Shen Sarsale</span>
                             <MdVerified size={14} className="text-[#1D9BF0] shrink-0" />
                         </h1>
-                                                                    
-                       
-                        
-                        
-                        
 
-                        <div className="space-y-4 text-muted-foreground max-w-md ">
-
-                            <span className='flex flex-col items-left gap-1'>
-                                 <h1 className='font-bold text-xl'>
-                                     Full-Stack Software Engineer
-                                </h1>
-                                 <h2 className='font-semibold text-md '>
-                               
-                               
-                               React.js | TypeScript | Node.js | Express | PostgreSQL
-                            </h2>
-
-                            </span>
-
-                           
-                           <p>
-                                I build full-stack web apps with React, Node.js, Express, and PostgreSQL,
-                                from the interface to the API to deployment. I've shipped four projects,
-                                three of them live.
-                                </p>
-                                <p>
-                                Cum laude BSIT graduate and former web developer intern at Jairosoft,
-                                now open to Full-stack roles.
+                        {/* Role + stack: same font and weight as the section headings */}
+                        <div className="space-y-1.5 max-w-md">
+                            <p className="font-mono text-lg lg:text-xl font-medium tracking-tight text-foreground">
+                                Full-Stack Software Engineer
+                            </p>
+                            <p className="font-mono text-xs sm:text-sm text-muted-foreground">
+                                React.js | TypeScript | Node.js | Express | PostgreSQL
                             </p>
                         </div>
 
+                        {/* Bio */}
+                        <div className="space-y-4 max-w-md theme-text text-sm font-medium leading-relaxed text-muted-foreground">
+                            <p>
+                                I build full-stack web apps with React, Node.js, Express, and PostgreSQL,
+                                from the interface to the API to deployment. I've shipped four projects,
+                                three of them live.
+                            </p>
+                            <p>
+                                Cum laude BSIT graduate and former web developer intern at Jairosoft,
+                                now open to full-stack roles.
+                            </p>
+                        </div>
+
+                        {/* Links */}
                         <div className="flex flex-wrap items-center justify-center lg:justify-start gap-x-4 gap-y-2 sm:gap-x-6 text-xs font-mono text-muted-foreground pt-2">
                             <a href="https://github.com/Ein-shen" className="hover:text-foreground transition-colors flex items-center gap-1">
                                 github <span className="text-[10px]">↗</span>
@@ -76,9 +70,9 @@ export const Hero = () => {
                             </a>
                             <Link
                                 to="/cv"
-                                className='hover:text-foreground transition-colors flex items-center gap-1'
+                                className="hover:text-foreground transition-colors flex items-center gap-1"
                             >
-                                Cv <span className="text-[10px]">↗</span>
+                                cv <span className="text-[10px]">↗</span>
                             </Link>
                         </div>
                     </div>
