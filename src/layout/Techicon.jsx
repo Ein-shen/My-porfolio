@@ -4,6 +4,7 @@ import {
   FaCss3Alt,
   FaPython,
   FaJs,
+  FaJava,
   FaPhp,
   FaGitAlt,
   FaDocker,
@@ -81,6 +82,7 @@ const techIcons = {
   Python: FaPython,
   Flask: SiFlask,
   JavaScript: FaJs,
+  Java: FaJava,
   C: SiC,
   "C++": SiCplusplus,
   "VB.NET": SiDotnet, // .NET logo; there is no separate VB.NET logo
@@ -126,6 +128,7 @@ const techColors = {
   PHP: "#777BB4",
   Python: "#4B8BBE",
   JavaScript: "#F7DF1E",
+  Java: "#ED8B00",
   C: "#A8B9CC",
   "C++": "#659AD2",
   "VB.NET": "#512BD4",
