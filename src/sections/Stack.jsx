@@ -5,7 +5,7 @@ import { TechIcon } from "../layout/Techicon";
 const stack = [
   {
     category: "Languages",
-    items: ["JavaScript", "Typescript", "Python", "SQL", "PHP", "C", "C++", "VB.NET", "Dart"],
+    items: ["JavaScript", "Typescript", "Python", "Java", "SQL", "PHP", "C", "C++", "VB.NET", "Dart"],
   },
   {
     category: "Frontend",
