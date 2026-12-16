@@ -34,7 +34,7 @@ export const Hero = () => {
                         {/* Role + stack: same font and weight as the section headings */}
                         <div className="space-y-1.5 max-w-md">
                             <p className="font-mono text-lg lg:text-xl font-medium tracking-tight text-foreground">
-                                Full-Stack Software Engineer
+                                Full-Stack Software Developer
                             </p>
                             <p className="font-mono text-xs sm:text-sm text-muted-foreground">
                                 React.js | TypeScript | Node.js | Express | PostgreSQL
